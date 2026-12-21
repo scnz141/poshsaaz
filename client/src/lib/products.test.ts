@@ -5,7 +5,7 @@ import { catalogue, deliveryImage } from "./shop";
 
 const prices = {
   "pink-red-floral-clock": "₹900",
-  "lifestyle-clock": "₹650",
+  "lifestyle-clock": "₹1,650",
   "sg3-clock": "₹1,600",
   "lavender-clock": "₹1,500",
   "red-floral-name-hoop": "₹1,300",
@@ -20,6 +20,11 @@ describe("product catalog", () => {
   it("uses one entry per product across the storefront", () => {
     expect(new Set(products.map(p => p.id)).size).toBe(products.length);
     expect(catalogue).toEqual(products);
+  });
+
+  it("lists the sunflower design once under Customized Mirror", () => {
+    const matches = catalogue.filter(p => p.title === "Customized Mirror");
+    expect(matches.map(p => p.id)).toEqual(["sunflower-mirror"]);
   });
 
   it.each(Object.entries(prices))("lists %s at %s", (id, price) => {
