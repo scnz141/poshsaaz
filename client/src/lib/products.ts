@@ -3,9 +3,11 @@ export interface Product {
   title: string;
   category: string;
   badge?: string;
+  featuredOnHome?: boolean;
   price: string;
   image: string;
   images: string[];
+  detailFallback?: string;
   description: string;
   details?: string;
   features?: string[];
@@ -14,7 +16,127 @@ export interface Product {
   instagramUrl?: string;
 }
 
+export const newArrivals: Product[] = [
+  {
+    id: "pink-red-floral-clock",
+    featuredOnHome: true,
+    title: "Pink & Red Floral Wall Clock",
+    category: "Wall Clocks",
+    price: "₹900",
+    image: "/shop/pink-red-floral-clock.webp",
+    images: ["https://res.cloudinary.com/dtcy9bbux/image/upload/v1797845199/poshsaaz/catalog/pink-red-floral-clock-e5ec29a7d8.png"],
+    detailFallback: "/shop/pink-red-floral-clock-detail.webp",
+    description:
+      "A cream dial edged in pink and deep red flowers, with gold hands and numerals.",
+  },
+  {
+    id: "lifestyle-clock",
+    title: "Lifestyle Heart Wall Clock",
+    category: "Wall Clocks",
+    price: "₹650",
+    image: "/shop/lifestyle-clock.webp",
+    images: ["https://res.cloudinary.com/dtcy9bbux/image/upload/v1797845211/poshsaaz/catalog/lifestyle-clock-80654af601.png"],
+    detailFallback: "/shop/lifestyle-clock-detail.webp",
+    description:
+      "A tiny red heart sits above the yellow LIFE STYLE lettering on a green floral dial.",
+  },
+  {
+    id: "sg3-clock",
+    title: "SG3 Wall Clock",
+    category: "Wall Clocks",
+    price: "₹1,600",
+    image: "/shop/sg3-clock.webp",
+    images: ["https://res.cloudinary.com/dtcy9bbux/image/upload/v1797845211/poshsaaz/catalog/sg3-clock-47754f1938.png"],
+    detailFallback: "/shop/sg3-clock-detail.webp",
+    description:
+      "Orange petals frame a black dial with silver numerals, SG3 lettering and two white flowers.",
+  },
+  {
+    id: "lavender-clock",
+    title: "Lavender Floral Wall Clock",
+    category: "Wall Clocks",
+    price: "₹1,500",
+    image: "/shop/lavender-clock.webp",
+    images: ["https://res.cloudinary.com/dtcy9bbux/image/upload/v1797845211/poshsaaz/catalog/lavender-clock-8d0be2b4f5.png"],
+    detailFallback: "/shop/lavender-clock-detail.webp",
+    description:
+      "Lavender and violet flowers with pearl centres frame a lilac dial with gold hands.",
+  },
+  {
+    id: "red-floral-name-hoop",
+    title: "Red Floral Wall Hanging",
+    category: "Wall Décor",
+    price: "₹1,300",
+    image: "/shop/red-floral-name-hoop.webp",
+    images: ["https://res.cloudinary.com/dtcy9bbux/image/upload/v1797845212/poshsaaz/catalog/red-floral-name-hoop-32c90a3113.png"],
+    detailFallback: "/shop/red-floral-name-hoop-detail.webp",
+    description:
+      "A ribbon-hung hoop with red flowers and pearl accents. Personalise the centre with Urdu or Arabic lettering.",
+    details:
+      "Shown with sample Poshsaaz lettering. Share your preferred spelling when ordering.",
+  },
+  {
+    id: "lavender-pearl-ornament",
+    featuredOnHome: true,
+    title: "Lavender Pearl Ornament",
+    category: "Hanging Ornaments",
+    price: "₹400",
+    image: "/shop/lavender-pearl-ornament.webp",
+    images: ["https://res.cloudinary.com/dtcy9bbux/image/upload/v1797845212/poshsaaz/catalog/lavender-pearl-ornament-d224467a46.png"],
+    detailFallback: "/shop/lavender-pearl-ornament-detail.webp",
+    description:
+      "A purple floral ring with pearl accents, white blossoms and green leaves.",
+  },
+  {
+    id: "car-dashboard-ring",
+    title: "Car Dashboard Ring",
+    category: "Car Charms",
+    price: "₹350",
+    image: "",
+    images: [],
+    description:
+      "A ring ornament for the car dashboard, displayed near the mirror.",
+  },
+  {
+    id: "lavender-candle-stand",
+    title: "Lavender Floral Candle Stand",
+    category: "Candle Stands",
+    price: "₹450",
+    image: "/shop/lavender-candle-stand.webp",
+    images: ["https://res.cloudinary.com/dtcy9bbux/image/upload/v1797845212/poshsaaz/catalog/lavender-candle-stand-92fbc1276c.png"],
+    detailFallback: "/shop/lavender-candle-stand-detail.webp",
+    description:
+      "A brass-toned bowl framed by lavender flowers and pearl accents.",
+  },
+  {
+    id: "sunflower-mirror",
+    featuredOnHome: true,
+    title: "Customised Sunflower Mirror",
+    category: "Wall Décor",
+    price: "₹360",
+    image: "/shop/sunflower-mirror.webp",
+    images: ["https://res.cloudinary.com/dtcy9bbux/image/upload/v1797845212/poshsaaz/catalog/sunflower-mirror-91c96f6efa.png"],
+    detailFallback: "/shop/sunflower-mirror-detail.webp",
+    description:
+      "Orange sunflowers and green leaves surround a round hanging mirror with a pearl drop.",
+  },
+  {
+    id: "custom-wall-hanging-15-inch",
+    featuredOnHome: true,
+    title: "Wall Hanging Customized (15 inch)",
+    category: "Wall Décor",
+    price: "₹1,500",
+    image: "/shop/custom-wall-hanging-15-inch.webp",
+    images: ["https://res.cloudinary.com/dtcy9bbux/image/upload/v1797845213/poshsaaz/catalog/custom-wall-hanging-15-inch-d7a60fe19d.png"],
+    detailFallback: "/shop/custom-wall-hanging-15-inch-detail.webp",
+    description:
+      "A 15-inch floral hoop with two personalised names in navy, purple and lilac. Send the exact spelling of each name when ordering.",
+  },
+];
+
 export const products: Product[] = [
+  ...newArrivals,
+
   // ==========================================
   // 1. CURTAIN TIEBACKS & HOLDERS
   // ==========================================
@@ -24,7 +146,7 @@ export const products: Product[] = [
     category: "Curtain Tiebacks",
     badge: "New Arrival",
     price: "₹200 per piece",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787950901/poshsaaz/curtain_tie_orange_white_blue_curtain.jpg",
+    image: "/shop/curtain-tie-orange-white.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787950901/poshsaaz/curtain_tie_orange_white_blue_curtain.jpg",
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787950910/poshsaaz/curtain_tie_orange_white_close.jpg",
@@ -41,7 +163,7 @@ export const products: Product[] = [
     category: "Curtain Tiebacks",
     badge: "New Arrival",
     price: "₹250 per piece",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787950942/poshsaaz/curtain_tie_maroon_rose_pair.jpg",
+    image: "/shop/curtain-tie-maroon-rose.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787950942/poshsaaz/curtain_tie_maroon_rose_pair.jpg"
     ],
@@ -55,7 +177,7 @@ export const products: Product[] = [
     category: "Curtain Tiebacks",
     badge: "New Arrival",
     price: "₹250 per piece",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787950955/poshsaaz/curtain_tie_purple_pompom_pair.jpg",
+    image: "/shop/curtain-tie-purple-pompom.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787950955/poshsaaz/curtain_tie_purple_pompom_pair.jpg",
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787950971/poshsaaz/curtain_tie_purple_pompom_sheer.png"
@@ -70,7 +192,7 @@ export const products: Product[] = [
     category: "Curtain Tiebacks",
     badge: "New Arrival",
     price: "₹300 per piece",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787947695/poshsaaz/curtain_holder_green_yellow_lux.jpg",
+    image: "/shop/curtain-holder-green-yellow.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787947695/poshsaaz/curtain_holder_green_yellow_lux.jpg",
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787947698/poshsaaz/curtain_holder_maroon_grey_lux.jpg",
@@ -90,7 +212,7 @@ export const products: Product[] = [
     category: "Flower Pots",
     badge: "New Arrival",
     price: "₹400",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787950863/poshsaaz/flower_pot_sunflower_real.jpg",
+    image: "/shop/flower-pot-sunflower.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787950863/poshsaaz/flower_pot_sunflower_real.jpg"
     ],
@@ -104,7 +226,7 @@ export const products: Product[] = [
     category: "Flower Pots",
     badge: "New Arrival",
     price: "₹400",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787950883/poshsaaz/flower_pot_multicolor_real.png",
+    image: "/shop/flower-pot-multi-color.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787950883/poshsaaz/flower_pot_multicolor_real.png"
     ],
@@ -118,7 +240,7 @@ export const products: Product[] = [
     category: "Flower Pots",
     badge: "New Arrival",
     price: "₹400",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787950892/poshsaaz/flower_pot_blue_pearl_real.jpg",
+    image: "/shop/flower-pot-blue-pearl.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787950892/poshsaaz/flower_pot_blue_pearl_real.jpg"
     ],
@@ -136,7 +258,7 @@ export const products: Product[] = [
     category: "Car Charms",
     badge: "New Arrival",
     price: "₹250",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787947702/poshsaaz/car_charm_lavender_heart_lux.jpg",
+    image: "/shop/car-charm-lavender-heart.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787947702/poshsaaz/car_charm_lavender_heart_lux.jpg"
     ],
@@ -150,7 +272,7 @@ export const products: Product[] = [
     category: "Car Charms",
     badge: "New Arrival",
     price: "₹250",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787947705/poshsaaz/car_charm_white_brown_lux.jpg",
+    image: "/shop/car-charm-white-brown.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787947705/poshsaaz/car_charm_white_brown_lux.jpg"
     ],
@@ -164,7 +286,7 @@ export const products: Product[] = [
     category: "Car Charms",
     badge: "New Arrival",
     price: "₹300",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787947708/poshsaaz/car_charm_magenta_white_lux.jpg",
+    image: "/shop/car-charm-magenta-white.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787947708/poshsaaz/car_charm_magenta_white_lux.jpg"
     ],
@@ -178,7 +300,7 @@ export const products: Product[] = [
     category: "Car Charms",
     badge: "New Arrival",
     price: "₹250",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923188/poshsaaz/car_charm_peppermint_white_pot.jpg",
+    image: "/shop/car-charm-peppermint.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923188/poshsaaz/car_charm_peppermint_white_pot.jpg",
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923190/poshsaaz/car_charm_peppermint_cyan_pot.jpg",
@@ -198,7 +320,7 @@ export const products: Product[] = [
     category: "Earrings",
     badge: "Bestseller",
     price: "₹150",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951966/poshsaaz/earrings_blush_white_bunny_pearl_clean.jpg",
+    image: "/shop/earrings-pink-pearl-heart.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951966/poshsaaz/earrings_blush_white_bunny_pearl_clean.jpg"
     ],
@@ -212,7 +334,7 @@ export const products: Product[] = [
     category: "Earrings",
     badge: "New Arrival",
     price: "₹150",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951971/poshsaaz/earrings_peppermint_swirl_clean.png",
+    image: "/shop/earrings-peppermint-swirl.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951971/poshsaaz/earrings_peppermint_swirl_clean.png"
     ],
@@ -226,7 +348,7 @@ export const products: Product[] = [
     category: "Earrings",
     badge: "New Arrival",
     price: "₹150",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951973/poshsaaz/earrings_chocolate_heart_clean.jpg",
+    image: "/shop/earrings-chocolate-heart.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951973/poshsaaz/earrings_chocolate_heart_clean.jpg"
     ],
@@ -240,7 +362,7 @@ export const products: Product[] = [
     category: "Earrings",
     badge: "Bestseller",
     price: "₹150",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951978/poshsaaz/earrings_noir_heart_pearl_clean.jpg",
+    image: "/shop/earrings-black-pearl-heart.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951978/poshsaaz/earrings_noir_heart_pearl_clean.jpg"
     ],
@@ -254,7 +376,7 @@ export const products: Product[] = [
     category: "Earrings",
     badge: "New Arrival",
     price: "₹150",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787952006/poshsaaz/earrings_sky_blue_bow_pearl_clean.png",
+    image: "/shop/earrings-sky-blue-bow-pearl.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787952006/poshsaaz/earrings_sky_blue_bow_pearl_clean.png"
     ],
@@ -268,7 +390,7 @@ export const products: Product[] = [
     category: "Earrings",
     badge: "New Arrival",
     price: "₹150",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787952009/poshsaaz/earrings_black_maroon_bow_clean.jpg",
+    image: "/shop/earrings-black-maroon-bow.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787952009/poshsaaz/earrings_black_maroon_bow_clean.jpg"
     ],
@@ -282,7 +404,7 @@ export const products: Product[] = [
     category: "Earrings",
     badge: "New Arrival",
     price: "₹150",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787952014/poshsaaz/earrings_tricolor_swirl_clean.jpg",
+    image: "/shop/earrings-tricolor-swirl.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787952014/poshsaaz/earrings_tricolor_swirl_clean.jpg"
     ],
@@ -296,7 +418,7 @@ export const products: Product[] = [
     category: "Earrings",
     badge: "Luxury Edition",
     price: "₹160",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951987/poshsaaz/earrings_black_velvet_gold_drop_clean.png",
+    image: "/shop/earrings-black-velvet-gold-dangle.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951987/poshsaaz/earrings_black_velvet_gold_drop_clean.png"
     ],
@@ -310,7 +432,7 @@ export const products: Product[] = [
     category: "Earrings",
     badge: "Luxury Edition",
     price: "₹160",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951996/poshsaaz/earrings_purple_velvet_pearl_drop_clean.png",
+    image: "/shop/earrings-purple-velvet-pearl-dangle.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951996/poshsaaz/earrings_purple_velvet_pearl_drop_clean.png"
     ],
@@ -328,7 +450,7 @@ export const products: Product[] = [
     category: "Hairbands",
     badge: "Combo Set",
     price: "Combo: ₹300 | Pin: ₹150",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951198/poshsaaz/hair_pin_band_tricolor_set.jpg",
+    image: "/shop/hair-pin-band-tricolor-set.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951198/poshsaaz/hair_pin_band_tricolor_set.jpg",
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951207/poshsaaz/hair_pins_tricolor_pair.jpg"
@@ -343,7 +465,7 @@ export const products: Product[] = [
     category: "Hairbands",
     badge: "Complete Set",
     price: "₹350",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787955273/poshsaaz/hairband_clips_red_white_4piece_real.jpg",
+    image: "/shop/floral-hairband-clips-set.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787955273/poshsaaz/hairband_clips_red_white_4piece_real.jpg",
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787955275/poshsaaz/hairband_clips_pink_white_4piece_real.jpg",
@@ -359,7 +481,7 @@ export const products: Product[] = [
     category: "Hairbands",
     badge: "New Arrival",
     price: "₹200",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787955281/poshsaaz/hair_bun_ring_collection_real.jpg",
+    image: "/shop/flower-hair-bun-ring.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787955281/poshsaaz/hair_bun_ring_collection_real.jpg",
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951238/poshsaaz/hair_bun_ring_pink_rose_stick.png",
@@ -376,7 +498,7 @@ export const products: Product[] = [
     category: "Hairbands",
     badge: "New Arrival",
     price: "₹100",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951186/poshsaaz/scrunchie_four_colorway_collection.png",
+    image: "/shop/flower-hair-rubber-band.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951186/poshsaaz/scrunchie_four_colorway_collection.png",
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951116/poshsaaz/scrunchie_lavender_daisy_pink_band.png",
@@ -397,7 +519,7 @@ export const products: Product[] = [
     category: "Wall Décor",
     badge: "Masterpiece",
     price: "₹1,000",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951383/poshsaaz/wall_hanging_pink_cascading_real.jpg",
+    image: "/shop/grand-cascading-wall-hanging.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951383/poshsaaz/wall_hanging_pink_cascading_real.jpg",
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951420/poshsaaz/wall_hanging_yellow_cascading_real.png",
@@ -415,7 +537,7 @@ export const products: Product[] = [
     category: "Wall Décor",
     badge: "New Arrival",
     price: "₹500",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951376/poshsaaz/wall_wreath_autumn_botanical_real.png",
+    image: "/shop/floral-wall-hanging-small.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951376/poshsaaz/wall_wreath_autumn_botanical_real.png"
     ],
@@ -429,7 +551,7 @@ export const products: Product[] = [
     category: "Wall Décor",
     badge: "New Arrival",
     price: "₹800",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951376/poshsaaz/wall_wreath_autumn_botanical_real.png",
+    image: "/shop/wall-hanging-big-ring.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951376/poshsaaz/wall_wreath_autumn_botanical_real.png"
     ],
@@ -447,7 +569,7 @@ export const products: Product[] = [
     category: "Hand Cuffs",
     badge: "New Arrival",
     price: "₹200",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787947712/poshsaaz/hand_cuff_black_daisy_lux.jpg",
+    image: "/shop/floral-hand-cuff-black-daisy.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787947712/poshsaaz/hand_cuff_black_daisy_lux.jpg",
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787934920/poshsaaz/hand_cuff_black_daisy_wrist_real.jpg"
@@ -462,7 +584,7 @@ export const products: Product[] = [
     category: "Hand Cuffs",
     badge: "New Arrival",
     price: "₹200",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924831/poshsaaz/hand_cuff_blue_rose_pearl_logo.jpg",
+    image: "/shop/floral-hand-cuff-blue-pearl.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924831/poshsaaz/hand_cuff_blue_rose_pearl_logo.jpg"
     ],
@@ -480,7 +602,7 @@ export const products: Product[] = [
     category: "Bouquets",
     badge: "Luxury Edition",
     price: "₹700",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951310/poshsaaz/bouquet_royal_crimson_pearl_real.png",
+    image: "/shop/royal-crimson-flower-bouquet.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951310/poshsaaz/bouquet_royal_crimson_pearl_real.png"
     ],
@@ -494,7 +616,7 @@ export const products: Product[] = [
     category: "Bouquets",
     badge: "Romantic Edition",
     price: "₹700",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951318/poshsaaz/bouquet_red_white_heart_real.jpg",
+    image: "/shop/bouquet-red-white-heart.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951318/poshsaaz/bouquet_red_white_heart_real.jpg"
     ],
@@ -508,7 +630,7 @@ export const products: Product[] = [
     category: "Bouquets",
     badge: "Bestseller",
     price: "₹700",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951335/poshsaaz/bouquet_pink_blossoms_real.png",
+    image: "/shop/bouquet-pink-blossoms.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951335/poshsaaz/bouquet_pink_blossoms_real.png"
     ],
@@ -522,7 +644,7 @@ export const products: Product[] = [
     category: "Bouquets",
     badge: "New Arrival",
     price: "₹700",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951343/poshsaaz/bouquet_yellow_blossoms_real.jpg",
+    image: "/shop/bouquet-yellow-blossoms.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951343/poshsaaz/bouquet_yellow_blossoms_real.jpg"
     ],
@@ -536,7 +658,7 @@ export const products: Product[] = [
     category: "Bouquets",
     badge: "New Arrival",
     price: "₹700",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951358/poshsaaz/bouquet_purple_blossoms_real.png",
+    image: "/shop/bouquet-purple-blossoms.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951358/poshsaaz/bouquet_purple_blossoms_real.png"
     ],
@@ -550,7 +672,7 @@ export const products: Product[] = [
     category: "Bouquets",
     badge: "Classic",
     price: "₹500",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787953782/poshsaaz/bouquet_mixed_floral_artisan.jpg",
+    image: "/shop/mixed-tulip-rose-bouquet.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787953782/poshsaaz/bouquet_mixed_floral_artisan.jpg",
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787953777/poshsaaz/bouquet_tulip_garden_handheld.jpg"
@@ -569,7 +691,7 @@ export const products: Product[] = [
     category: "Money Bouquets",
     badge: "Wedding Special",
     price: "₹1,500",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787954187/poshsaaz/currency_twenty_fan_live.jpg",
+    image: "/shop/currency-origami-bouquet-twenty.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787954187/poshsaaz/currency_twenty_fan_live.jpg",
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787954190/poshsaaz/currency_twenty_circle_live.jpg"
@@ -584,7 +706,7 @@ export const products: Product[] = [
     category: "Money Bouquets",
     badge: "Wedding Special",
     price: "₹1,500",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787954192/poshsaaz/currency_fifty_fan_live.jpg",
+    image: "/shop/currency-origami-bouquet-fifty.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787954192/poshsaaz/currency_fifty_fan_live.jpg"
     ],
@@ -602,7 +724,7 @@ export const products: Product[] = [
     category: "Keychains",
     badge: "New Arrival",
     price: "₹200",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787950983/poshsaaz/keychain_shaped_collection_branded.jpg",
+    image: "/shop/shaped-keychains-novelty.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787950983/poshsaaz/keychain_shaped_collection_branded.jpg",
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787950994/poshsaaz/keychain_shaped_collection_clean.jpg"
@@ -617,7 +739,7 @@ export const products: Product[] = [
     category: "Keychains",
     badge: "New Arrival",
     price: "₹200",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951049/poshsaaz/keychain_lavender_bouquet.jpg",
+    image: "/shop/keychain-mini-flower-bouquets.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951049/poshsaaz/keychain_lavender_bouquet.jpg",
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787951056/poshsaaz/keychain_tulip_bouquet.jpg",
@@ -640,7 +762,7 @@ export const products: Product[] = [
     category: "Charger Covers",
     badge: "Made to Order",
     price: "Starting ₹300",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924156/poshsaaz/charger_cover_luxury.jpg",
+    image: "/shop/charger-cover-spiral.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924156/poshsaaz/charger_cover_luxury.jpg"
     ],
@@ -654,7 +776,7 @@ export const products: Product[] = [
     category: "Mobile Covers",
     badge: "Custom Order",
     price: "Starting ₹300",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924159/poshsaaz/mobile_cover_luxury.jpg",
+    image: "/shop/mobile-cover-floral.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924159/poshsaaz/mobile_cover_luxury.jpg"
     ],
@@ -668,7 +790,7 @@ export const products: Product[] = [
     category: "Bookmarks",
     badge: "Popular Gift",
     price: "₹150",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787955265/poshsaaz/bookmarks_five_colors_row_real.png",
+    image: "/shop/handmade-bookmark-collection.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787955265/poshsaaz/bookmarks_five_colors_row_real.png",
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787955268/poshsaaz/bookmark_purple_in_book_real.png",
@@ -684,7 +806,7 @@ export const products: Product[] = [
     category: "Hampers",
     badge: "Bespoke",
     price: "Custom Quote",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787954197/poshsaaz/hamper_luxury_box_live.jpg",
+    image: "/shop/gift-hamper-luxury-box.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787954197/poshsaaz/hamper_luxury_box_live.jpg"
     ],
@@ -692,24 +814,6 @@ export const products: Product[] = [
     details: "Customized for weddings, birthdays, corporate gifting, and special celebrations.",
     features: ["Bespoke curation", "Satin-lined gift box", "Handmade greeting card", "Custom Quote"]
   }
-];
-
-export const categories = [
-  "All",
-  "Curtain Tiebacks",
-  "Flower Pots",
-  "Car Charms",
-  "Earrings",
-  "Hairbands",
-  "Wall Décor",
-  "Hand Cuffs",
-  "Bouquets",
-  "Money Bouquets",
-  "Keychains",
-  "Charger Covers",
-  "Mobile Covers",
-  "Bookmarks",
-  "Hampers",
 ];
 
 export const testimonials = [

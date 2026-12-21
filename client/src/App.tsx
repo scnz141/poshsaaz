@@ -1,3 +1,5 @@
+import { FavouritesProvider } from "./contexts/FavouritesContext";
+import Storefront from "./components/Storefront";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
@@ -26,7 +28,11 @@ function App() {
       <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster />
-          <Router />
+          <FavouritesProvider>
+            <Storefront>
+              <Router />
+            </Storefront>
+          </FavouritesProvider>
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>

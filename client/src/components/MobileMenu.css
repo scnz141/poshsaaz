@@ -1,0 +1,206 @@
+.menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 11px;
+  padding: 0 16px;
+  color: var(--wine);
+  font-size: 14px;
+  font-weight: 500;
+  background: rgb(255 253 250 / 85%);
+  backdrop-filter: blur(9px);
+  border: 1px solid rgb(74 32 64 / 9%);
+  border-radius: 100px;
+}
+@media (max-width: 370px) {
+  .menu-trigger {
+    padding-inline: 11px;
+    gap: 6px;
+  }
+}
+@media (min-width: 1024px) {
+  .menu-trigger {
+    display: none;
+  }
+}
+
+.menu-backdrop,
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+}
+.menu-backdrop {
+  background: rgb(44 21 38 / 36%);
+  backdrop-filter: blur(4px);
+}
+.mobile-drawer {
+  left: auto;
+  width: min(88vw, 390px);
+  display: flex;
+  flex-direction: column;
+  padding: 0 clamp(20px, 6vw, 28px) max(12px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-top: 80px;
+  color: var(--wine);
+  background: #fffcf8;
+  box-shadow: -10px 0 44px #2d1a2d19;
+}
+.drawer-heading,
+.drawer-search,
+.mobile-drawer nav a,
+.drawer-social,
+.drawer-social a,
+.drawer-custom span {
+  display: flex;
+  align-items: center;
+}
+.drawer-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  justify-content: space-between;
+  padding-block: max(16px, env(safe-area-inset-top)) 19px;
+  background: inherit;
+}
+.drawer-heading h2 {
+  font: 500 30px / 1 var(--serif);
+  letter-spacing: 0.02em;
+}
+.mobile-drawer button {
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+}
+.drawer-heading button {
+  background: #f5ecea;
+}
+.drawer-search {
+  background: #f7f2ee;
+  padding: 1px 14px 1px 3px;
+  border-radius: 100px;
+}
+.drawer-search:focus-within {
+  outline: 1px solid var(--rose);
+}
+.drawer-search input {
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+  outline: none;
+}
+.drawer-search input::placeholder {
+  color: #79676e;
+  font-size: 14px;
+}
+.mobile-drawer nav {
+  margin-block: clamp(14px, 3svh, 28px) clamp(24px, 5svh, 48px);
+}
+.mobile-drawer nav a {
+  justify-content: space-between;
+  min-height: clamp(52px, 8.2svh, 70px);
+  font: 500 clamp(24px, 6.4vw, 28px) / 1.16 var(--serif);
+  padding-block: 12px;
+  border-bottom: 1px solid #eadfdb;
+}
+.mobile-drawer nav svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.45;
+  color: #84596a;
+}
+.mobile-drawer nav [aria-current] {
+  color: #8c445c;
+  font-style: italic;
+}
+.mobile-drawer a:active,
+.menu-trigger:active {
+  opacity: 0.72;
+}
+.drawer-bottom {
+  margin-top: auto;
+}
+.drawer-custom {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(96px, 15svh, 146px);
+  gap: 9px;
+  padding: 15px;
+  border-radius: 10px;
+  background:
+    linear-gradient(90deg, #f6e3dc 5%, #fbe8e0f5 47%, #fbe8e000 76%),
+    url("/shop/bouquet-wide.webp") 8% center / cover;
+  font: 550 clamp(21px, 5.7vw, 25px) / 1.1 var(--serif);
+}
+.drawer-custom span {
+  gap: 4px;
+  font:
+    500 12px/1.5 Inter,
+    sans-serif;
+}
+.drawer-social {
+  justify-content: space-evenly;
+  margin-top: 14px;
+  gap: 10px;
+}
+.drawer-social a {
+  min-height: 44px;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 500;
+}
+@media (max-height: 620px) {
+  .drawer-heading {
+    padding-block: max(9px, env(safe-area-inset-top)) 12px;
+  }
+  .mobile-drawer nav {
+    margin-block: 10px 20px;
+  }
+  .mobile-drawer nav a {
+    min-height: 48px;
+    padding-block: 8px;
+  }
+  .drawer-social {
+    margin-top: 7px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .menu-backdrop[data-state="open"] {
+    animation: menu-shade-in 240ms ease-out;
+  }
+  .menu-backdrop[data-state="closed"] {
+    animation: menu-shade-out 180ms ease-in;
+  }
+  .mobile-drawer[data-state="open"] {
+    animation: menu-in 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .mobile-drawer[data-state="closed"] {
+    animation: menu-out 180ms ease-in;
+  }
+}
+@keyframes menu-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes menu-out {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes menu-shade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes menu-shade-out {
+  to {
+    opacity: 0;
+  }
+}
