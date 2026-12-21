@@ -3,7 +3,7 @@ import { motion, useInView, AnimatePresence } from "framer-motion";
 import { X, ArrowDown, ArrowUpRight, MessageCircle, ZoomIn, Instagram } from "lucide-react";
 import { MobileMenu, WhatsAppIcon } from "@/components/Storefront";
 import { Link } from "wouter";
-import ProductGrid from "@/components/ProductGrid";
+import ProductGrid, { Photo } from "@/components/ProductGrid";
 import { newArrivals } from "@/lib/products";
 import { deliveryImage, newArrivalsLink } from "@/lib/shop";
 import "./Home.css";
@@ -17,19 +17,11 @@ const IMAGES = {
   hero: deliveryImage("https://res.cloudinary.com/dtcy9bbux/image/upload/v1797845213/poshsaaz/home/chenille-bouquet-c1b4813f21.png", 1254),
   bouquets: "/shop/royal-crimson-flower-bouquet.webp",
   tieback: "/shop/curtain-tie-orange-white.webp",
-  flowerPot: "/shop/flower-pot-sunflower.webp",
-  carCharm: "/shop/flower-car-charm.webp",
-  bookmark: "/shop/floral-stem-bookmark.webp",
-  charger: "/shop/charger-cover-spiral.webp",
+  bookmark: "/shop/handmade-bookmark-collection.webp",
   mobile: "/shop/mobile-cover-floral.webp",
-  keychain: "/shop/keychain-mini-flower-bouquets.webp",
-  wall: "/shop/grand-cascading-wall-hanging.webp",
-  handCuff: "/shop/floral-hand-cuff-blue-pearl.webp",
-  details: "/shop/hairband-clips-boutique-set.webp",
   packaging: "/shop/arrangement.webp",
   craftsmanship: "/shop/studio.webp",
-  roseHairband: "/shop/hairpin-hairband-tricolor-set.webp",
-  earrings: "/shop/handmade-velvet-earrings-classic.webp",
+  roseHairband: "/shop/hair-pin-band-tricolor-set.webp",
 };
 
 const COLLECTIONS = [
@@ -40,121 +32,36 @@ const COLLECTIONS = [
     image: IMAGES.tieback,
     features: ["Amber striped & royal violet petals", "Magnetic & cord wrap closures", "Protects drapery fabric", "Handcrafted in Kashmir"],
     badge: "New Arrival",
-    price: "₹200 – ₹250 / pc",
-  },
-  {
-    id: "flower-pots",
-    title: "Handmade Flower Pots & Planters",
-    description: "Freestanding chenille flower pots featuring plush sunflowers, striped candy heart planters, and royal blue pearl desk blooms that never need watering.",
-    image: IMAGES.flowerPot,
-    features: ["Sunflowers & candy heart planters", "Pearl-rimmed royal blue pots", "Freestanding home & desk decor", "Everlasting botanical art"],
-    badge: "New Arrival",
-    price: "₹400",
-  },
-  {
-    id: "car-charms",
-    title: "Car Charms & Mini Planters",
-    description: "Adorable miniature red & white peppermint blossom planters designed for car dashboards, rearview mirrors, study desks, and compact spaces.",
-    image: IMAGES.carCharm,
-    features: ["Dashboard & desktop size", "Red & white spiral petals", "White, cyan & navy striped pots", "Heat & vibration resilient"],
-    badge: "New Arrival",
-    price: "₹250",
-  },
-  {
-    id: "earrings",
-    title: "Handmade Velvet Earrings",
-    description: "Plush velvet chenille botanical blossom dangles, coquette bows, and heart studs embellished with pearls and metallic gold spheres on silk presentation.",
-    image: IMAGES.earrings,
-    features: ["Botanical dangles & coquette bows", "Centered pearls & gold spheres", "Hypoallergenic lightweight hooks/studs", "Signature Poshsaaz presentation"],
-    badge: "New Arrival",
-    price: "₹150 – ₹160",
-  },
-  {
-    id: "money-bouquets",
-    title: "Currency Origami Bouquets",
-    description: "Bespoke money bouquets with hand-folded currency note petals, plush chenille flower core, and luxury gold-bordered matte black wrapping for high-prestige celebrations.",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787921259/poshsaaz/money_bouquet_purple_mandala.jpg",
-    features: ["Precision origami note petals", "Handmade chenille floral center", "Luxury gold-edge wrapping", "Custom cash denominations"],
-    badge: "Prestige Gift",
-    price: "Starting ₹1,500",
-  },
-  {
-    id: "wall",
-    title: "Cascading Wall Hangings & Wreaths",
-    description: "Grand double-ring wall hangings with 25+ cascading velvet roses across signature colorways, alongside circular autumn botanical wall wreaths.",
-    image: IMAGES.wall,
-    features: ["25+ handmade velvet roses", "Double wrapped hoop frame", "Botanical wall wreaths", "₹500 – ₹1,000"],
-    badge: "Masterpiece",
-    price: "₹500 – ₹1,000",
-    instagramUrl: "https://www.instagram.com/p/Dag3gc1ShDn/",
-  },
-  {
-    id: "hand-cuffs",
-    title: "Floral Hand Cuffs & Bracelets",
-    description: "Handcrafted continuous daisy chain wrist cuffs and sky blue velvet roses draped on lustrous pearl bead strands.",
-    image: IMAGES.handCuff,
-    features: ["Noir velvet daisy chains", "Pearl bead wrist strands", "Skin-safe soft chenille", "₹200"],
-    badge: "New Arrival",
-    price: "₹200",
+    price: "₹200 – ₹300 / pc",
   },
   {
     id: "bouquets",
     title: "Everlasting Bouquets",
-    description: "Opulent crimson velvet bouquets in gold-crested black wrap, monochromatic pearl daisy arrangements, and peppermint daisy cup bouquets.",
+    description: "Choose from deep crimson roses, pastel meadow blossoms or a mix of tulips and roses.",
     image: IMAGES.bouquets,
-    features: ["Crimson velvet & pearl roses", "Monochrome pastel daisy bundles", "Never wilts or fades", "₹500 – ₹800"],
+    features: ["Crimson velvet & pearl roses", "Pastel meadow blossoms", "Never wilts or fades", "₹500 – ₹700"],
     badge: "Best Seller",
-    price: "₹500 – ₹800",
+    price: "₹500 – ₹700",
   },
   {
     id: "bookmarks",
     title: "Handmade Floral Bookmarks",
     description: "Slender handmade flower stem bookmarks crowned with pearl centers that rest flat between pages. Perfect companion for books and journals.",
     image: IMAGES.bookmark,
-    features: ["Page-safe slim design", "Lustrous white pearl center", "Available in 6 vibrant colors", "₹150"],
+    features: ["Page-safe slim design", "Lustrous white pearl center", "Available in multiple colors", "₹150"],
     badge: "New Arrival",
     price: "₹150",
     instagramUrl: "https://www.instagram.com/reel/DbOTtopyZaa/",
-  },
-  {
-    id: "charger",
-    title: "Charger Cable Covers",
-    description: "Handmade with love, crafted to protect. Velvet floral cable protector coiled with blush pink blossoms and pearl beads.",
-    image: IMAGES.charger,
-    features: ["Protective spiral velvet wrap", "Pearl blossom design", "Universal cable fit", "Starting ₹299"],
-    badge: "Custom Order",
-    price: "Starting ₹299",
-    instagramUrl: "https://www.instagram.com/reel/Dapkh2mSd3Z/",
   },
   {
     id: "mobile",
     title: "3D Floral Mobile Covers",
     description: "Carry art in your pocket. Soft 3D chenille flower bouquet sculpted directly onto crystal clear protective phone case.",
     image: IMAGES.mobile,
-    features: ["3D raised velvet floral texture", "Drop-protected transparent case", "Custom fitted for any phone", "Starting ₹499"],
+    features: ["3D raised velvet floral texture", "Drop-protected transparent case", "Custom fitted for any phone", "Starting ₹300"],
     badge: "Custom Order",
-    price: "Starting ₹499",
+    price: "Starting ₹300",
     instagramUrl: "https://www.instagram.com/reel/Dah4wETy-ku/",
-  },
-  {
-    id: "keychains",
-    title: "Custom Keychains & Charms",
-    description: "Miniature flower bouquets, 3D potted plants, phone charms, and playful shaped charms (Lollipop, Mouse, Rainbow).",
-    image: IMAGES.keychain,
-    features: ["Mini bouquets & potted plants", "Shaped novelty charms", "Mobile phone lanyard charms", "₹150 – ₹200"],
-    badge: "New Arrival",
-    price: "₹150 – ₹200",
-    instagramUrl: "https://www.instagram.com/p/Dahs4ULSWex/",
-  },
-  {
-    id: "wall",
-    title: "Handcrafted Wall Décor & Wreaths",
-    description: "Artisan-sculpted botanical wall wreaths and floral hoop hangings created with velvety chenille blooms in earthy and vibrant Kashmir palettes.",
-    image: IMAGES.wall,
-    features: ["Autumn botanical wreath", "Inscribed hanging satin ribbon", "Everlasting home wall art"],
-    badge: "New Arrival",
-    price: "Starting ₹850",
-    instagramUrl: "https://www.instagram.com/p/Dag3gc1ShDn/",
   },
   {
     id: "hairbands",
@@ -164,15 +71,6 @@ const COLLECTIONS = [
     features: ["Lightweight & comfortable", "Pearl embellishments", "Available in multiple colors"],
     badge: "Made to Order",
     price: "Starting ₹300",
-  },
-  {
-    id: "clips",
-    title: "Hair Clips & Combs",
-    description: "Delicate hair clips and decorative combs featuring miniature floral arrangements. Gold-toned hardware paired with soft pastel petals.",
-    image: IMAGES.details,
-    features: ["Secure gold-tone clips", "Miniature floral details", "Versatile styling"],
-    badge: "Made to Order",
-    price: "Starting ₹149",
   },
 ];
 
@@ -310,7 +208,7 @@ export default function Home() {
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
-      const sections = ["collections", "story", "contact"];
+      const sections = ["collections", "wedding-bouquets", "story", "contact"];
       let current = "";
       for (const id of sections) {
         const el = document.getElementById(id);
@@ -362,6 +260,7 @@ export default function Home() {
             {[
               { label: "Collections", href: "#collections" },
               { label: "Product Catalog", href: "/products", isRoute: true },
+              { label: "Wedding Atelier", href: "#wedding-bouquets" },
               { label: "Our Story", href: "#story" },
               { label: "Custom Orders", href: "#contact" },
             ].map((item) => (
@@ -595,7 +494,7 @@ export default function Home() {
                   />
                   <div className="absolute top-4 left-4 flex flex-col gap-2">
                     <span className="px-3 py-1.5 bg-[#4a2040] text-[#faf8f5] text-[10px] tracking-[0.12em] uppercase font-medium">Custom Order</span>
-                    <span className="px-3 py-1.5 bg-white/90 backdrop-blur-sm text-[#4a2040] text-[10px] tracking-[0.08em] font-medium">Starting ₹499</span>
+                    <span className="px-3 py-1.5 bg-white/90 backdrop-blur-sm text-[#4a2040] text-[10px] tracking-[0.08em] font-medium">Starting ₹300</span>
                   </div>
                 </div>
                 <div className="mt-4 flex items-start justify-between">
@@ -641,6 +540,209 @@ export default function Home() {
               </motion.div>
             </RevealSection>
           </div>
+        </div>
+      </section>
+
+      {/* Wedding Season Atelier: Currency Origami Bouquets */}
+      <section id="wedding-bouquets" className="py-24 sm:py-36 px-6 md:px-12 bg-[#f7f4ee] border-y border-[#e8dfd5] relative overflow-hidden">
+        <div className="max-w-[1400px] mx-auto">
+          {/* Editorial Section Header */}
+          <RevealSection>
+            <div className="max-w-3xl mb-16 sm:mb-20">
+              <p className="text-[11px] tracking-[0.28em] uppercase text-[#8b6f6f] font-semibold mb-3">
+                Wedding Season Atelier &bull; Shagun & Nikah Presentation
+              </p>
+              <h2
+                className="text-[clamp(2.4rem,4.8vw,4.2rem)] leading-[1.08] font-light text-[#2d1a2d] mb-6"
+                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              >
+                A Grand Gesture in
+                <br />
+                <em className="font-normal italic text-[#4a2040]">Currency & Velvet</em>
+              </h2>
+              <p className="text-[15px] sm:text-[16px] leading-[1.8] text-[#5c4a4a]">
+                In Kashmir, the tradition of presenting Shagun and Salami is an intimate blessing. Poshsaaz elevates this customary gift beyond the plain envelope — fifty to one hundred crisp Indian currency notes precision-folded into delicate origami petals around an everlasting velvet bloom, hand-wrapped in Korean gold-embossed noir paper.
+              </p>
+            </div>
+          </RevealSection>
+
+          {/* Exhibition Gallery: 2 Masterpiece Pieces */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 lg:gap-20 mb-16 sm:mb-20">
+            {/* Masterpiece 1: Fifty ₹20 Notes */}
+            <RevealSection delay={0.1}>
+              <div className="group flex flex-col">
+                <div className="aspect-[4/5] sm:aspect-square md:aspect-[4/5] overflow-hidden bg-[#ebe4db] border border-[#ded5cb] relative shadow-sm">
+                  <Photo
+                    src="https://res.cloudinary.com/dtcy9bbux/image/upload/v1787954187/poshsaaz/currency_twenty_fan_live.jpg"
+                    width={1100}
+                    preview="/shop/currency-origami-bouquet-twenty.webp"
+                    alt="Fifty-Note Currency Origami Bouquet in ₹20 notes"
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                  />
+                  <div className="absolute top-4 left-4">
+                    <span className="px-3 py-1.5 bg-[#4a2040] text-[#faf8f5] text-[10px] tracking-[0.14em] uppercase font-medium">
+                      Wedding Special
+                    </span>
+                  </div>
+                </div>
+
+                <div className="mt-5 flex items-start justify-between gap-4">
+                  <div>
+                    <p className="text-[11px] tracking-[0.15em] uppercase text-[#8b6f6f] mb-1">
+                      50 Banknotes &bull; Velvet Daisy Bloom
+                    </p>
+                    <h3
+                      className="text-2xl sm:text-3xl font-light text-[#2d1a2d]"
+                      style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    >
+                      The 50-Note Circular Shagun Bouquet
+                    </h3>
+                  </div>
+                  <div className="text-right flex-shrink-0">
+                    <span className="text-lg sm:text-xl font-normal text-[#4a2040]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                      ₹1,500
+                    </span>
+                    <p className="text-[11px] text-[#8b6f6f]">Includes ₹1,000 Cash</p>
+                  </div>
+                </div>
+
+                <p className="text-[13.5px] leading-[1.7] text-[#5c4a4a] mt-3 mb-5">
+                  Fifty real ₹20 Indian rupee notes folded into a seamless radial flower disk, centered with an artisanal pearl-dusted white daisy in Korean gold-bordered black wrap.
+                </p>
+
+                <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-[#e8dfd5]">
+                  <a
+                    href={`${WHATSAPP_LINK}?text=${encodeURIComponent("Hi Poshsaaz! I would like to reserve the 50-Note (₹20) Currency Origami Bouquet for an upcoming wedding.")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-[12px] tracking-[0.12em] uppercase font-semibold text-[#4a2040] hover:text-[#25d366] transition-colors"
+                  >
+                    <MessageCircle size={15} />
+                    <span>Reserve on WhatsApp</span>
+                    <ArrowUpRight size={13} />
+                  </a>
+                  <Link
+                    href="/products?category=Money%20Bouquets"
+                    className="text-[12px] tracking-[0.12em] uppercase text-[#8b6f6f] hover:text-[#2d1a2d] transition-colors ml-auto"
+                  >
+                    View in Catalog
+                  </Link>
+                </div>
+              </div>
+            </RevealSection>
+
+            {/* Masterpiece 2: ₹50 Notes */}
+            <RevealSection delay={0.2}>
+              <div className="group flex flex-col">
+                <div className="aspect-[4/5] sm:aspect-square md:aspect-[4/5] overflow-hidden bg-[#ebe4db] border border-[#ded5cb] relative shadow-sm">
+                  <Photo
+                    src="https://res.cloudinary.com/dtcy9bbux/image/upload/v1787954192/poshsaaz/currency_fifty_fan_live.jpg"
+                    width={1100}
+                    preview="/shop/currency-origami-bouquet-fifty.webp"
+                    alt="Tiered ₹50 Notes Currency Origami Bouquet"
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                  />
+                  <div className="absolute top-4 left-4">
+                    <span className="px-3 py-1.5 bg-[#4a2040] text-[#faf8f5] text-[10px] tracking-[0.14em] uppercase font-medium">
+                      Wedding Special
+                    </span>
+                  </div>
+                </div>
+
+                <div className="mt-5 flex items-start justify-between gap-4">
+                  <div>
+                    <p className="text-[11px] tracking-[0.15em] uppercase text-[#8b6f6f] mb-1">
+                      Fan-Tiered &bull; Imperial Purple Rose
+                    </p>
+                    <h3
+                      className="text-2xl sm:text-3xl font-light text-[#2d1a2d]"
+                      style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    >
+                      The Royal Violet Nikah Bouquet
+                    </h3>
+                  </div>
+                  <div className="text-right flex-shrink-0">
+                    <span className="text-lg sm:text-xl font-normal text-[#4a2040]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                      ₹1,500
+                    </span>
+                    <p className="text-[11px] text-[#8b6f6f]">Exclusive Presentation</p>
+                  </div>
+                </div>
+
+                <p className="text-[13.5px] leading-[1.7] text-[#5c4a4a] mt-3 mb-5">
+                  Crisp peacock-blue ₹50 currency notes arranged in tiered fan layers around an imperial violet plush blossom, finished with scalloped gold wrapping and satin ribbons.
+                </p>
+
+                <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-[#e8dfd5]">
+                  <a
+                    href={`${WHATSAPP_LINK}?text=${encodeURIComponent("Hi Poshsaaz! I would like to reserve the ₹50 Currency Origami Bouquet for an upcoming wedding.")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-[12px] tracking-[0.12em] uppercase font-semibold text-[#4a2040] hover:text-[#25d366] transition-colors"
+                  >
+                    <MessageCircle size={15} />
+                    <span>Reserve on WhatsApp</span>
+                    <ArrowUpRight size={13} />
+                  </a>
+                  <Link
+                    href="/products?category=Money%20Bouquets"
+                    className="text-[12px] tracking-[0.12em] uppercase text-[#8b6f6f] hover:text-[#2d1a2d] transition-colors ml-auto"
+                  >
+                    View in Catalog
+                  </Link>
+                </div>
+              </div>
+            </RevealSection>
+          </div>
+
+          {/* Artisan Principles & Custom Denominations */}
+          <RevealSection delay={0.3}>
+            <div className="border-t border-[#e0d6cb] pt-12 sm:pt-16">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-12 mb-12">
+                <div>
+                  <h4 className="text-lg sm:text-xl font-normal text-[#2d1a2d] mb-2" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                    Intact, Spendable Banknotes
+                  </h4>
+                  <p className="text-[13.5px] leading-[1.7] text-[#5c4a4a]">
+                    Every banknote is folded strictly using origami techniques with zero staples, glue, or pins. Notes can be gently removed and spent anytime without damage.
+                  </p>
+                </div>
+
+                <div>
+                  <h4 className="text-lg sm:text-xl font-normal text-[#2d1a2d] mb-2" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                    An Everlasting Keepsake
+                  </h4>
+                  <p className="text-[13.5px] leading-[1.7] text-[#5c4a4a]">
+                    Unlike traditional fresh floral bouquets that wither within days, the central plush velvet bloom and Korean wrap endure as a lasting souvenir of the celebration.
+                  </p>
+                </div>
+
+                <div>
+                  <h4 className="text-lg sm:text-xl font-normal text-[#2d1a2d] mb-2" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                    Bespoke High Denominations
+                  </h4>
+                  <p className="text-[13.5px] leading-[1.7] text-[#5c4a4a]">
+                    For grand bridal and groom presentations, we create custom pieces using crisp ₹100 or ₹500 notes (₹5,000 to ₹50,000+ total cash value) to match your wedding color palette.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 p-6 sm:p-8 bg-white/70 border border-[#ded5cb] rounded-2xl">
+                <div>
+                  <p className="text-base font-medium text-[#2d1a2d]">Planning a Wedding or Nikah Presentation?</p>
+                  <p className="text-[13px] text-[#5c4a4a] mt-0.5">Slots are reserved in advance to allow meticulous handcrafting for each wedding date.</p>
+                </div>
+                <a
+                  href={`${WHATSAPP_LINK}?text=${encodeURIComponent("Hi Poshsaaz! I would like to inquire about wedding season Currency Origami Bouquets.")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="whitespace-nowrap px-7 py-3.5 rounded-full bg-[#4a2040] text-[#faf8f5] text-[11.5px] tracking-[0.14em] uppercase font-medium hover:bg-[#33142c] active:scale-95 transition-all shadow-sm flex-shrink-0"
+                >
+                  Consult on WhatsApp
+                </a>
+              </div>
+            </div>
+          </RevealSection>
         </div>
       </section>
 

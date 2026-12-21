@@ -20,11 +20,13 @@ export function Photo({
   src,
   alt,
   width,
+  className,
   preview,
 }: {
   src: string;
   alt: string;
   width: number;
+  className?: string;
   preview?: string;
 }) {
   const [failed, setFailed] = useState(0);
@@ -49,6 +51,7 @@ export function Photo({
     <img
       loading="lazy"
       decoding="async"
+      className={className}
       src={current}
       alt={alt}
       onError={() => setFailed(n => n + 1)}

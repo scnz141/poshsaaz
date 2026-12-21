@@ -52,6 +52,7 @@ const mobileLinks = [
   { label: "Home", href: "/" },
   { label: "Product catalog", href: "/products" },
   { label: "Signature pieces", href: "/#collections" },
+  { label: "Wedding bouquets", href: "/#wedding-bouquets" },
   { label: "Favourites", href: "/products?saved=1" },
   { label: "Our story", href: "/#story" },
 ];
@@ -240,7 +241,7 @@ function Header() {
 export default function Storefront({ children }: { children: ReactNode }) {
   const [path] = useLocation();
   useEffect(() => {
-    if (location.hash === "#story" || location.hash === "#collections") {
+    if (["#story", "#collections", "#wedding-bouquets", "#contact"].includes(location.hash)) {
       document.getElementById(location.hash.slice(1))?.scrollIntoView();
     } else window.scrollTo({ top: 0, behavior: "instant" });
   }, [path]);
