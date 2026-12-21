@@ -3,16 +3,138 @@ export interface Product {
   title: string;
   category: string;
   badge?: string;
+  featuredOnHome?: boolean;
   price: string;
   image: string;
   images: string[];
+  detailFallback?: string;
   description: string;
   details?: string;
   instagramUrl?: string;
   features?: string[];
 }
 
+export const newArrivals: Product[] = [
+  {
+    id: "pink-red-floral-clock",
+    featuredOnHome: true,
+    title: "Pink & Red Floral Wall Clock",
+    category: "Wall Clocks",
+    price: "₹900",
+    image: "/shop/pink-red-floral-clock.webp",
+    images: ["https://res.cloudinary.com/dtcy9bbux/image/upload/v1797845199/poshsaaz/catalog/pink-red-floral-clock-e5ec29a7d8.png"],
+    detailFallback: "/shop/pink-red-floral-clock-detail.webp",
+    description:
+      "A cream dial edged in pink and deep red flowers, with gold hands and numerals.",
+  },
+  {
+    id: "lifestyle-clock",
+    title: "Lifestyle Heart Wall Clock",
+    category: "Wall Clocks",
+    price: "₹650",
+    image: "/shop/lifestyle-clock.webp",
+    images: ["https://res.cloudinary.com/dtcy9bbux/image/upload/v1797845211/poshsaaz/catalog/lifestyle-clock-80654af601.png"],
+    detailFallback: "/shop/lifestyle-clock-detail.webp",
+    description:
+      "A tiny red heart sits above the yellow LIFE STYLE lettering on a green floral dial.",
+  },
+  {
+    id: "sg3-clock",
+    title: "SG3 Wall Clock",
+    category: "Wall Clocks",
+    price: "₹1,600",
+    image: "/shop/sg3-clock.webp",
+    images: ["https://res.cloudinary.com/dtcy9bbux/image/upload/v1797845211/poshsaaz/catalog/sg3-clock-47754f1938.png"],
+    detailFallback: "/shop/sg3-clock-detail.webp",
+    description:
+      "Orange petals frame a black dial with silver numerals, SG3 lettering and two white flowers.",
+  },
+  {
+    id: "lavender-clock",
+    title: "Lavender Floral Wall Clock",
+    category: "Wall Clocks",
+    price: "₹1,500",
+    image: "/shop/lavender-clock.webp",
+    images: ["https://res.cloudinary.com/dtcy9bbux/image/upload/v1797845211/poshsaaz/catalog/lavender-clock-8d0be2b4f5.png"],
+    detailFallback: "/shop/lavender-clock-detail.webp",
+    description:
+      "Lavender and violet flowers with pearl centres frame a lilac dial with gold hands.",
+  },
+  {
+    id: "red-floral-name-hoop",
+    title: "Red Floral Wall Hanging",
+    category: "Wall Décor",
+    price: "₹1,300",
+    image: "/shop/red-floral-name-hoop.webp",
+    images: ["https://res.cloudinary.com/dtcy9bbux/image/upload/v1797845212/poshsaaz/catalog/red-floral-name-hoop-32c90a3113.png"],
+    detailFallback: "/shop/red-floral-name-hoop-detail.webp",
+    description:
+      "A ribbon-hung hoop with red flowers and pearl accents. Personalise the centre with Urdu or Arabic lettering.",
+    details:
+      "Shown with sample Poshsaaz lettering. Share your preferred spelling when ordering.",
+  },
+  {
+    id: "lavender-pearl-ornament",
+    featuredOnHome: true,
+    title: "Lavender Pearl Ornament",
+    category: "Hanging Ornaments",
+    price: "₹400",
+    image: "/shop/lavender-pearl-ornament.webp",
+    images: ["https://res.cloudinary.com/dtcy9bbux/image/upload/v1797845212/poshsaaz/catalog/lavender-pearl-ornament-d224467a46.png"],
+    detailFallback: "/shop/lavender-pearl-ornament-detail.webp",
+    description:
+      "A purple floral ring with pearl accents, white blossoms and green leaves.",
+  },
+  {
+    id: "car-dashboard-ring",
+    title: "Car Dashboard Ring",
+    category: "Car Charms",
+    price: "₹350",
+    image: "",
+    images: [],
+    description:
+      "A ring ornament for the car dashboard, displayed near the mirror.",
+  },
+  {
+    id: "lavender-candle-stand",
+    title: "Lavender Floral Candle Stand",
+    category: "Candle Stands",
+    price: "₹450",
+    image: "/shop/lavender-candle-stand.webp",
+    images: ["https://res.cloudinary.com/dtcy9bbux/image/upload/v1797845212/poshsaaz/catalog/lavender-candle-stand-92fbc1276c.png"],
+    detailFallback: "/shop/lavender-candle-stand-detail.webp",
+    description:
+      "A brass-toned bowl framed by lavender flowers and pearl accents.",
+  },
+  {
+    id: "sunflower-mirror",
+    featuredOnHome: true,
+    title: "Customised Sunflower Mirror",
+    category: "Wall Décor",
+    price: "₹360",
+    image: "/shop/sunflower-mirror.webp",
+    images: ["https://res.cloudinary.com/dtcy9bbux/image/upload/v1797845212/poshsaaz/catalog/sunflower-mirror-91c96f6efa.png"],
+    detailFallback: "/shop/sunflower-mirror-detail.webp",
+    description:
+      "Orange sunflowers and green leaves surround a round hanging mirror with a pearl drop.",
+  },
+  {
+    id: "custom-wall-hanging-15-inch",
+    featuredOnHome: true,
+    title: "Wall Hanging Customized (15 inch)",
+    category: "Wall Décor",
+    price: "₹1,500",
+    image: "/shop/custom-wall-hanging-15-inch.webp",
+    images: ["https://res.cloudinary.com/dtcy9bbux/image/upload/v1797845213/poshsaaz/catalog/custom-wall-hanging-15-inch-d7a60fe19d.png"],
+    detailFallback: "/shop/custom-wall-hanging-15-inch-detail.webp",
+    description:
+      "A 15-inch floral hoop with two personalised names in navy, purple and lilac. Send the exact spelling of each name when ordering.",
+  },
+];
+
 export const products: Product[] = [
+  ...newArrivals,
+
   // 1. CURTAIN TIEBACKS
   {
     id: "curtain-tie-orange-white",
@@ -20,10 +142,10 @@ export const products: Product[] = [
     category: "Curtain Tiebacks",
     badge: "New Arrival",
     price: "₹200 per piece",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923127/poshsaaz/curtain_tieback_amber_ivory_blue_drape.jpg",
+    image: "/shop/curtain-tie-orange-white.webp",
     images: [
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923127/poshsaaz/curtain_tieback_amber_ivory_blue_drape.jpg",
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923129/poshsaaz/curtain_tieback_amber_ivory_silk.jpg"
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923239/poshsaaz/wall_hanging_cascading_sage_green_roses.jpg",
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923245/poshsaaz/wall_hanging_cascading_mocha_brown_roses.jpg"
     ],
     description: "Handcrafted 5-petal orange and white striped chenille velvet flower curtain tieback with flexible holdback.",
     details: "Gentle on all curtain fabrics. Secure wrap and hold without damaging silk or velvet drapes.",
@@ -35,10 +157,9 @@ export const products: Product[] = [
     category: "Curtain Tiebacks",
     badge: "New Arrival",
     price: "₹250 per piece",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924834/poshsaaz/curtain_tieback_maroon_rose_logo.jpg",
+    image: "/shop/curtain-tie-maroon-rose.webp",
     images: [
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924834/poshsaaz/curtain_tieback_maroon_rose_logo.jpg",
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923137/poshsaaz/curtain_tieback_crimson_rose_black_silk.png"
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924834/poshsaaz/curtain_tieback_maroon_rose_logo.jpg"
     ],
     description: "Twin layered maroon and rose pink striped velvet flower curtain holdbacks with soft braided cord ties.",
     details: "Rich velvet texture designed for living rooms, bedrooms, and festive home drapery.",
@@ -50,7 +171,7 @@ export const products: Product[] = [
     category: "Curtain Tiebacks",
     badge: "New Arrival",
     price: "₹250 per piece",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923145/poshsaaz/curtain_tieback_purple_pompom_pattern.jpg",
+    image: "/shop/curtain-tie-purple-pompom.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923145/poshsaaz/curtain_tieback_purple_pompom_pattern.jpg",
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923157/poshsaaz/curtain_tieback_purple_pompom_sheer.png"
@@ -67,9 +188,9 @@ export const products: Product[] = [
     category: "Flower Pots",
     badge: "New Arrival",
     price: "₹400",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923169/poshsaaz/flower_pot_sunflower_mocha.png",
+    image: "/shop/flower-pot-sunflower.webp",
     images: [
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923169/poshsaaz/flower_pot_sunflower_mocha.png"
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923224/poshsaaz/scrunchie_lavender_pink_band.jpg"
     ],
     description: "Handmade fuzzy orange sunflowers in a hand-woven brown chenille velvet pot for desks and home decor.",
     details: "Freestanding everlasting potted flower. Never wilts and requires zero maintenance.",
@@ -81,9 +202,9 @@ export const products: Product[] = [
     category: "Flower Pots",
     badge: "New Arrival",
     price: "₹400",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923177/poshsaaz/flower_pot_pastel_striped_heart.png",
+    image: "/shop/flower-pot-striped-heart.webp",
     images: [
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923177/poshsaaz/flower_pot_pastel_striped_heart.png"
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923229/poshsaaz/scrunchie_violet_pink_band.png"
     ],
     description: "Bright yellow and pink fuzzy blossoms in a candy-striped pot decorated with a purple heart applique.",
     details: "Tactile, playful desk bloom hand-twisted from premium soft velvet stems.",
@@ -95,9 +216,9 @@ export const products: Product[] = [
     category: "Flower Pots",
     badge: "New Arrival",
     price: "₹400",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923185/poshsaaz/flower_pot_orange_blue_pearl.png",
+    image: "/shop/flower-pot-blue-pearl.webp",
     images: [
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923185/poshsaaz/flower_pot_orange_blue_pearl.png"
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923232/poshsaaz/scrunchie_orange_cream_band.jpg"
     ],
     description: "Vibrant orange flowers with pearl centers in a royal blue velvet pot ringed with a lustrous white pearl garland.",
     details: "Opulent color combination with delicate floral side charm.",
@@ -109,7 +230,7 @@ export const products: Product[] = [
     category: "Car Charms",
     badge: "New Arrival",
     price: "₹250",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923188/poshsaaz/car_charm_peppermint_white_pot.jpg",
+    image: "/shop/flower-car-charm.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923188/poshsaaz/car_charm_peppermint_white_pot.jpg",
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923190/poshsaaz/car_charm_peppermint_cyan_pot.jpg",
@@ -127,10 +248,10 @@ export const products: Product[] = [
     category: "Hairbands",
     badge: "Heritage Edition",
     price: "Hair Pin with Hair Band ₹300 | Only Hair Pin ₹150",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923205/poshsaaz/hairband_tricolor_flower_set.jpg",
+    image: "/shop/hairpin-hairband-tricolor-set.webp",
     images: [
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923205/poshsaaz/hairband_tricolor_flower_set.jpg",
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923200/poshsaaz/hair_clips_tricolor_puff_pearl.png"
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923235/poshsaaz/scrunchies_four_color_collection.jpg",
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923269/poshsaaz/bouquet_yellow_pearl_daisy_monochrome.jpg"
     ],
     description: "Saffron, white, and emerald green chenille flower headband and matching alligator hairpins with pearl centers.",
     details: "Choose between complete combo set (Hair Pin with Hair Band ₹300) or individual hairpins (Only Hair Pin ₹150).",
@@ -142,10 +263,9 @@ export const products: Product[] = [
     category: "Hairbands",
     badge: "Trending",
     price: "₹200",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924849/poshsaaz/hair_bun_rings_showcase_logo.jpg",
+    image: "/shop/hair-bun-ring-stick.webp",
     images: [
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924849/poshsaaz/hair_bun_rings_showcase_logo.jpg",
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923214/poshsaaz/hair_bun_ring_collection_showcase.png"
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924849/poshsaaz/hair_bun_rings_showcase_logo.jpg"
     ],
     description: "Handcrafted flower hair bun ring paired with a matching floral hairpin stick for effortless, elegant hair styling.",
     details: "Available in 15 vibrant colors (sunflower yellow, pink, purple, lavender, blue, green, orange, red, and mocha).",
@@ -157,7 +277,7 @@ export const products: Product[] = [
     category: "Hairbands",
     badge: "Boutique Set",
     price: "₹350",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924850/poshsaaz/hair_set_red_white_four_piece.jpg",
+    image: "/shop/hairband-clips-boutique-set.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924850/poshsaaz/hair_set_red_white_four_piece.jpg",
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924852/poshsaaz/hair_set_pink_white_four_piece.jpg"
@@ -172,12 +292,13 @@ export const products: Product[] = [
     category: "Hairbands",
     badge: "Best Seller",
     price: "₹100",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923235/poshsaaz/scrunchies_four_color_collection.jpg",
+    image: "/shop/flower-hair-rubber-band.webp",
     images: [
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923235/poshsaaz/scrunchies_four_color_collection.jpg",
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923224/poshsaaz/scrunchie_lavender_pink_band.jpg",
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923229/poshsaaz/scrunchie_violet_pink_band.png",
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923232/poshsaaz/scrunchie_orange_cream_band.jpg"
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923205/poshsaaz/hairband_tricolor_flower_set.jpg",
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923177/poshsaaz/flower_pot_pastel_striped_heart.png",
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923169/poshsaaz/flower_pot_sunflower_mocha.png",
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923185/poshsaaz/flower_pot_orange_blue_pearl.png",
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923200/poshsaaz/hair_clips_tricolor_puff_pearl.png"
     ],
     description: "Plush velvet daisy flowers securely mounted on soft, gentle elastic hair rubber bands / scrunchies.",
     details: "Available in Lavender, Deep Violet, Amber Orange, and Royal Blue shades.",
@@ -191,7 +312,7 @@ export const products: Product[] = [
     category: "Wall Décor",
     badge: "Masterpiece",
     price: "₹1,000",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924820/poshsaaz/wall_hanging_pink_cascading_logo.jpg",
+    image: "/shop/grand-cascading-wall-hanging.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924820/poshsaaz/wall_hanging_pink_cascading_logo.jpg",
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924819/poshsaaz/wall_hanging_yellow_cascading_logo.png",
@@ -208,9 +329,9 @@ export const products: Product[] = [
     category: "Wall Décor",
     badge: "New Arrival",
     price: "₹500",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787922120/poshsaaz/wall_decor_autumn_wreath.jpg",
+    image: "/shop/floral-wall-hanging.webp",
     images: [
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787922120/poshsaaz/wall_decor_autumn_wreath.jpg"
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923284/poshsaaz/keychains_lollipop_mouse_rainbow_collection.png"
     ],
     description: "Handcrafted circular floral wall hanging wreath with velvet flowers in terracotta, mocha, and cream tones with hanging ribbon.",
     details: "Handmade Kashmiri floral wreath for door and wall decoration.",
@@ -224,7 +345,7 @@ export const products: Product[] = [
     category: "Hand Cuffs",
     badge: "New Arrival",
     price: "₹200",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924829/poshsaaz/hand_cuff_noir_daisy_wrist.jpg",
+    image: "/shop/floral-hand-cuff-noir-daisy.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924829/poshsaaz/hand_cuff_noir_daisy_wrist.jpg"
     ],
@@ -238,7 +359,7 @@ export const products: Product[] = [
     category: "Hand Cuffs",
     badge: "New Arrival",
     price: "₹200",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924831/poshsaaz/hand_cuff_blue_rose_pearl_logo.jpg",
+    image: "/shop/floral-hand-cuff-blue-pearl.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924831/poshsaaz/hand_cuff_blue_rose_pearl_logo.jpg"
     ],
@@ -254,9 +375,9 @@ export const products: Product[] = [
     category: "Bouquets",
     badge: "Luxury Edition",
     price: "₹700",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923256/poshsaaz/bouquet_royal_crimson_pearl_velvet.png",
+    image: "/shop/royal-crimson-flower-bouquet.webp",
     images: [
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923256/poshsaaz/bouquet_royal_crimson_pearl_velvet.png"
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923219/poshsaaz/hair_set_crimson_white_four_piece.png"
     ],
     description: "Deep crimson red roses with pearl centers in a gold-crested matte black wrap with green planter base.",
     details: "Opulent romantic bouquet handcrafted from premium velvet chenille wire.",
@@ -268,9 +389,9 @@ export const products: Product[] = [
     category: "Bouquets",
     badge: "New Arrival",
     price: "₹500",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923260/poshsaaz/bouquet_peppermint_daisy_cup_bench.jpg",
+    image: "/shop/peppermint-daisy-flower-bouquet.webp",
     images: [
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923260/poshsaaz/bouquet_peppermint_daisy_cup_bench.jpg"
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923221/poshsaaz/hair_set_blush_pink_four_piece.jpg"
     ],
     description: "Red and white striped daisy stem arrangement seated in a red knit-textured holder cup.",
     details: "Everlasting boutique gift bouquet for home and office decor.",
@@ -282,11 +403,10 @@ export const products: Product[] = [
     category: "Bouquets",
     badge: "Best Seller",
     price: "₹800",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923265/poshsaaz/bouquet_pink_pearl_daisy_monochrome.jpg",
+    image: "/shop/pearl-daisy-flower-bouquet.webp",
     images: [
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923265/poshsaaz/bouquet_pink_pearl_daisy_monochrome.jpg",
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923269/poshsaaz/bouquet_yellow_pearl_daisy_monochrome.jpg",
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923272/poshsaaz/bouquet_lavender_pearl_daisy_monochrome.jpg"
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923137/poshsaaz/curtain_tieback_crimson_rose_black_silk.png",
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923129/poshsaaz/curtain_tieback_amber_ivory_silk.jpg"
     ],
     description: "Monochromatic bouquet of 18+ velvety daisies with pearl centers wrapped in frosted paper with matching satin bow.",
     details: "Available in Blush Pink, Sunshine Yellow, and Lavender Violet.",
@@ -298,7 +418,7 @@ export const products: Product[] = [
     category: "Money Bouquets",
     badge: "Luxury Bespoke",
     price: "Starting ₹1,500",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787921259/poshsaaz/money_bouquet_purple_mandala.jpg",
+    image: "/shop/currency-origami-bouquet.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787921259/poshsaaz/money_bouquet_purple_mandala.jpg",
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787921255/poshsaaz/money_bouquet_white_flower.jpg",
@@ -316,7 +436,7 @@ export const products: Product[] = [
     category: "Bookmarks",
     badge: "New Arrival",
     price: "₹150",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924838/poshsaaz/bookmarks_five_colors_logo.png",
+    image: "/shop/floral-stem-bookmark.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924838/poshsaaz/bookmarks_five_colors_logo.png",
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924844/poshsaaz/bookmark_purple_ikigai_card.png",
@@ -334,9 +454,9 @@ export const products: Product[] = [
     category: "Keychains",
     badge: "New Arrival",
     price: "₹150",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923290/poshsaaz/mobile_keychain_trio_daisy_charms.jpg",
+    image: "/shop/flower-mobile-keychain.webp",
     images: [
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923290/poshsaaz/mobile_keychain_trio_daisy_charms.jpg"
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923214/poshsaaz/hair_bun_ring_collection_showcase.png"
     ],
     description: "Pastel velvet daisy phone charm with lanyard strap for phone cases, keychains, and bag zippers.",
     details: "Available in Lavender, Sky Blue, and Fresh Green.",
@@ -348,9 +468,9 @@ export const products: Product[] = [
     category: "Keychains",
     badge: "New Arrival",
     price: "₹150 per piece",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923284/poshsaaz/keychains_lollipop_mouse_rainbow_collection.png",
+    image: "/shop/shaped-keychains-novelty.webp",
     images: [
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923284/poshsaaz/keychains_lollipop_mouse_rainbow_collection.png"
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923127/poshsaaz/curtain_tieback_amber_ivory_blue_drape.jpg"
     ],
     description: "Whimsical handcrafted shaped chenille keychains with pearl accents: Swirl Lollipop, Mouse Charm, and Rainbow Arch.",
     details: "Sturdy keyrings for bag tags, backpacks, keys, and accessories.",
@@ -362,12 +482,12 @@ export const products: Product[] = [
     category: "Keychains",
     badge: "New Arrival",
     price: "₹200",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787922632/poshsaaz/keychain_mini_lavender_bouquet.png",
+    image: "/shop/keychain-mini-flower-bouquets.webp",
     images: [
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787922632/poshsaaz/keychain_mini_lavender_bouquet.png",
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787922636/poshsaaz/keychain_mini_tulip_bouquet.png",
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787922647/poshsaaz/keychain_potted_purple_flower.png",
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787922654/poshsaaz/keychain_mini_pink_diary_book.jpg"
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923275/poshsaaz/bookmarks_five_color_daisy_row.jpg",
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923278/poshsaaz/bookmark_lavender_ikigai_open_book.jpg",
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923280/poshsaaz/bookmark_pink_ikigai_book_cover.jpg",
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923248/poshsaaz/hand_cuff_noir_daisy_chain.jpg"
     ],
     description: "Pocket-sized handmade miniature bouquets, 3D potted plants, and mini storybook charms with keyrings.",
     details: "Choose from Mini Lavender Bouquet, Mini Tulip Cone, Potted Purple Flower, or Mini Velvet Book.",
@@ -381,7 +501,7 @@ export const products: Product[] = [
     category: "Earrings",
     badge: "New Arrival",
     price: "₹150",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787920961/poshsaaz/earrings_black_heart_pearl.jpg",
+    image: "/shop/handmade-velvet-earrings-classic.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787920961/poshsaaz/earrings_black_heart_pearl.jpg",
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787920963/poshsaaz/earrings_pink_white_bunny_pearl.jpg",
@@ -398,12 +518,10 @@ export const products: Product[] = [
     category: "Earrings",
     badge: "New Arrival",
     price: "₹160",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787921633/poshsaaz/earrings_black_blossom_gold_drop.png",
+    image: "/shop/handmade-velvet-earrings-dangles.webp",
     images: [
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787921633/poshsaaz/earrings_black_blossom_gold_drop.png",
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787921634/poshsaaz/earrings_purple_blossom_pearl_drop.jpg",
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787921636/poshsaaz/earrings_pastel_blue_bow_pearl.jpg",
-      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787921643/poshsaaz/earrings_noir_crimson_ballerina_heart.png"
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923256/poshsaaz/bouquet_royal_crimson_pearl_velvet.png",
+      "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923260/poshsaaz/bouquet_peppermint_daisy_cup_bench.jpg"
     ],
     description: "Artisan botanical blossom dangles, baby blue velvet bow-ties, and ballerina heart studs with pearls and gold spheres.",
     details: "Styles available: Noir Blossom Gold, Lavender Blossom Pearl, Baby Blue Bow Pearl, and Noir & Crimson Ballerina Heart.",
@@ -417,7 +535,7 @@ export const products: Product[] = [
     category: "Charger Covers",
     badge: "Made to Order",
     price: "Starting ₹299",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924156/poshsaaz/charger_cover_luxury.jpg",
+    image: "/shop/charger-cover-spiral.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924156/poshsaaz/charger_cover_luxury.jpg"
     ],
@@ -431,7 +549,7 @@ export const products: Product[] = [
     category: "Mobile Covers",
     badge: "Custom Order",
     price: "Starting ₹499",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924159/poshsaaz/mobile_cover_luxury.jpg",
+    image: "/shop/mobile-cover-floral.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924159/poshsaaz/mobile_cover_luxury.jpg"
     ],
@@ -445,7 +563,7 @@ export const products: Product[] = [
     category: "Gift Hampers",
     badge: "Bespoke Luxury",
     price: "Custom Pricing",
-    image: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924161/poshsaaz/gift_hamper_luxury_box.jpg",
+    image: "/shop/gift-hamper-luxury-box.webp",
     images: [
       "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924161/poshsaaz/gift_hamper_luxury_box.jpg"
     ],

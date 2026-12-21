@@ -1,28 +1,35 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { motion, useScroll, useTransform, useInView, AnimatePresence } from "framer-motion";
-import { Menu, X, ArrowDown, ArrowUpRight, MessageCircle, ZoomIn, Instagram } from "lucide-react";
+import { motion, useInView, AnimatePresence } from "framer-motion";
+import { X, ArrowDown, ArrowUpRight, MessageCircle, ZoomIn, Instagram } from "lucide-react";
+import { MobileMenu, WhatsAppIcon } from "@/components/Storefront";
 import { Link } from "wouter";
+import ProductGrid from "@/components/ProductGrid";
+import { newArrivals } from "@/lib/products";
+import { deliveryImage, newArrivalsLink } from "@/lib/shop";
+import "./Home.css";
+
+const featuredArrivals = newArrivals.filter(product => product.featuredOnHome);
 
 const PHONE_NUMBER = "+91 80827 57627";
 const WHATSAPP_LINK = "https://wa.me/918082757627";
 
 const IMAGES = {
-  hero: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1784754085/poshsaaz/hero.jpg",
-  bouquets: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923256/poshsaaz/bouquet_royal_crimson_pearl_velvet.png",
-  tieback: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923127/poshsaaz/curtain_tieback_amber_ivory_blue_drape.jpg",
-  flowerPot: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923169/poshsaaz/flower_pot_sunflower_mocha.png",
-  carCharm: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923188/poshsaaz/car_charm_peppermint_white_pot.jpg",
-  bookmark: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923275/poshsaaz/bookmarks_five_color_daisy_row.jpg",
-  charger: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924156/poshsaaz/charger_cover_luxury.jpg",
-  mobile: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787924159/poshsaaz/mobile_cover_luxury.jpg",
-  keychain: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787922632/poshsaaz/keychain_mini_lavender_bouquet.png",
-  wall: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923244/poshsaaz/wall_hanging_cascading_blush_pink_roses.png",
-  handCuff: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923249/poshsaaz/hand_cuff_sky_blue_pearl_chain.jpg",
-  details: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1784754165/poshsaaz/floral_clips_collection.jpg",
-  packaging: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1784754155/poshsaaz/mixed_floral_bouquet.jpg",
-  craftsmanship: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1784754105/poshsaaz/craftsmanship.jpg",
-  roseHairband: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787923205/poshsaaz/hairband_tricolor_flower_set.jpg",
-  earrings: "https://res.cloudinary.com/dtcy9bbux/image/upload/v1787921633/poshsaaz/earrings_black_blossom_gold_drop.png",
+  hero: deliveryImage("https://res.cloudinary.com/dtcy9bbux/image/upload/v1797845213/poshsaaz/home/chenille-bouquet-c1b4813f21.png", 1254),
+  bouquets: "/shop/royal-crimson-flower-bouquet.webp",
+  tieback: "/shop/curtain-tie-orange-white.webp",
+  flowerPot: "/shop/flower-pot-sunflower.webp",
+  carCharm: "/shop/flower-car-charm.webp",
+  bookmark: "/shop/floral-stem-bookmark.webp",
+  charger: "/shop/charger-cover-spiral.webp",
+  mobile: "/shop/mobile-cover-floral.webp",
+  keychain: "/shop/keychain-mini-flower-bouquets.webp",
+  wall: "/shop/grand-cascading-wall-hanging.webp",
+  handCuff: "/shop/floral-hand-cuff-blue-pearl.webp",
+  details: "/shop/hairband-clips-boutique-set.webp",
+  packaging: "/shop/arrangement.webp",
+  craftsmanship: "/shop/studio.webp",
+  roseHairband: "/shop/hairpin-hairband-tricolor-set.webp",
+  earrings: "/shop/handmade-velvet-earrings-classic.webp",
 };
 
 const COLLECTIONS = [
@@ -156,7 +163,7 @@ const COLLECTIONS = [
     image: IMAGES.roseHairband,
     features: ["Lightweight & comfortable", "Pearl embellishments", "Available in multiple colors"],
     badge: "Made to Order",
-    price: "Starting ₹249",
+    price: "Starting ₹300",
   },
   {
     id: "clips",
@@ -281,15 +288,24 @@ function ProductLightbox({ product, onClose }: { product: typeof COLLECTIONS[0] 
   );
 }
 
+function NewArrivals() {
+  return (
+    <section className="home-arrivals" aria-labelledby="arrivals-title">
+      <div className="section-title">
+        <h2 id="arrivals-title">New arrivals</h2>
+        <Link href={newArrivalsLink}>
+          View all {newArrivals.length} <ArrowUpRight size={16} aria-hidden />
+        </Link>
+      </div>
+      <ProductGrid items={featuredArrivals} />
+    </section>
+  );
+}
+
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const [lightboxProduct, setLightboxProduct] = useState<typeof COLLECTIONS[0] | null>(null);
-
-  const { scrollYProgress } = useScroll();
-  const heroY = useTransform(scrollYProgress, [0, 0.3], [0, -60]);
-  const heroTextY = useTransform(scrollYProgress, [0, 0.2], [0, -30]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -305,6 +321,7 @@ export default function Home() {
       }
       setActiveSection(current);
     };
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -327,21 +344,21 @@ export default function Home() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? "bg-[#faf8f5]/95 backdrop-blur-md border-b border-[#e8e0d8]/80 py-4 shadow-sm"
-            : "bg-transparent py-6"
+            ? "bg-[#faf8f5]/95 backdrop-blur-md border-b border-[#e8e0d8]/80 py-3 lg:py-4 shadow-sm"
+            : "bg-transparent py-4 lg:py-6"
         }`}
       >
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
+        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 flex items-center justify-between">
+          <Link href="/" onClick={() => window.scrollTo({ top: 0 })} className="flex items-center gap-2">
             <span
-              className="text-2xl sm:text-3xl tracking-[0.02em]"
+              className="text-[29px] sm:text-3xl tracking-[0.02em]"
               style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 500, color: "#4a2040" }}
             >
               Poshsaaz
             </span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-9">
+          <nav className="hidden lg:flex items-center gap-9">
             {[
               { label: "Collections", href: "#collections" },
               { label: "Product Catalog", href: "/products", isRoute: true },
@@ -359,9 +376,9 @@ export default function Home() {
                   }
                 }}
                 className={`text-[12px] tracking-[0.14em] uppercase transition-colors duration-300 ${
-                  activeSection === item.label.toLowerCase().replace(" ", "")
+                  item.href === `#${activeSection}`
                     ? "text-[#4a2040] font-semibold"
-                    : "text-[#6b5a5a] hover:text-[#4a2040]"
+                    : "text-[#432d38] hover:text-[#4a2040]"
                 }`}
               >
                 {item.label}
@@ -369,151 +386,68 @@ export default function Home() {
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-4">
             <a
               href={WHATSAPP_LINK}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#4a2040] text-[#faf8f5] text-[11px] tracking-[0.12em] uppercase font-medium hover:bg-[#33142c] transition-colors"
             >
-              <MessageCircle size={14} className="text-[#25d366]" />
+              <WhatsAppIcon />
               <span>WhatsApp Chat</span>
             </a>
           </div>
 
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
-            className="md:hidden p-2 text-[#4a2040]"
-          >
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
+          <MobileMenu />
         </div>
-
-        {/* Mobile Menu */}
-        <AnimatePresence>
-          {menuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              className="md:hidden bg-[#faf8f5] border-t border-[#e8e0d8] overflow-hidden"
-            >
-              <div className="px-6 py-6 flex flex-col gap-4">
-                {[
-                  { label: "Collections", href: "#collections" },
-                  { label: "Product Catalog", href: "/products", isRoute: true },
-                  { label: "Our Story", href: "#story" },
-                  { label: "Custom Orders", href: "#contact" },
-                ].map((item) => (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    className="text-lg text-[#2d1a2d] py-1 font-normal flex items-center justify-between"
-                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                    onClick={(e) => {
-                      if (!item.isRoute) {
-                        e.preventDefault();
-                        const el = document.querySelector(item.href);
-                        if (el) el.scrollIntoView({ behavior: "smooth" });
-                      }
-                      setMenuOpen(false);
-                    }}
-                  >
-                    <span>{item.label}</span>
-                    <ArrowUpRight size={16} className="text-[#8b6f6f]" />
-                  </a>
-                ))}
-                <div className="pt-3 border-t border-[#e8e0d8]">
-                  <a
-                    href={WHATSAPP_LINK}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full bg-[#25d366] text-white text-[12px] tracking-[0.1em] uppercase font-medium"
-                  >
-                    <MessageCircle size={16} />
-                    WhatsApp ({PHONE_NUMBER})
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </header>
 
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-end pb-20 md:pb-28 pt-28 overflow-hidden bg-[#faf8f5]">
-        <motion.div style={{ y: heroY }} className="absolute inset-0 z-0">
+      <section className="home-hero" aria-labelledby="home-title">
+        <div className="home-photo">
           <img
             src={IMAGES.hero}
-            alt="Poshsaaz handcrafted floral accessories"
-            className="w-full h-full object-cover"
+            onError={({ currentTarget }) => {
+              const fallback = "/shop/chenille-bouquet.webp";
+              if (currentTarget.getAttribute("src") !== fallback) currentTarget.src = fallback;
+            }}
+            alt="Blush, lilac and burgundy chenille roses with pearls and satin ribbons"
+            fetchPriority="high"
+            width="1254"
+            height="1254"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#faf8f5]/85 via-transparent to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#faf8f5]/70 via-[#faf8f5]/20 to-transparent sm:w-1/2" />
-        </motion.div>
-
-        <motion.div
-          style={{ y: heroTextY }}
-          className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12 w-full"
-        >
-          <div className="max-w-2xl">
-            <motion.p
-              initial={{ opacity: 0, x: -15 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.3, duration: 0.7 }}
-              className="text-[11px] tracking-[0.25em] uppercase text-[#8b6f6f] font-semibold mb-4"
+        </div>
+        <div className="home-intro">
+          <p className="home-origin">Handcrafted in Kashmir</p>
+          <h1 id="home-title">
+            Where petals <em>bloom forever</em>
+          </h1>
+          <p className="home-description">
+            Bouquets, floral accessories and home décor shaped by hand from soft chenille.
+          </p>
+          <div className="home-actions">
+            <Link href="/products" className="home-catalog">
+              Browse entire catalog <ArrowUpRight size={16} aria-hidden />
+            </Link>
+            <a href="#collections" className="home-signature">
+              Signature pieces <ArrowDown size={16} aria-hidden />
+            </a>
+            <a
+              href={WHATSAPP_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat on WhatsApp"
+              className="home-chat"
             >
-              Handcrafted in Kashmir
-            </motion.p>
-            <motion.h1
-              initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.9 }}
-              className="text-[clamp(2.75rem,8vw,6rem)] leading-[1.03] mb-6 font-light"
-              style={{ fontFamily: "'Cormorant Garamond', serif", color: "#2d1a2d" }}
-            >
-              Where petals
-              <br />
-              <em className="font-normal italic text-[#4a2040]">bloom forever</em>
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7, duration: 0.8 }}
-              className="text-[15px] sm:text-[16px] leading-[1.75] text-[#5c4a4a] mb-8 max-w-lg"
-            >
-              Handmade floral accessories, curtain holdbacks, everlasting bouquets, and phone covers sculpted with love from pipe cleaner chenille stems in Kashmir.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.9, duration: 0.8 }}
-              className="flex flex-wrap items-center gap-4"
-            >
-              <a
-                href="#collections"
-                className="inline-flex items-center gap-3 text-[12px] tracking-[0.15em] uppercase text-[#4a2040] font-semibold hover:gap-4 transition-all duration-300 py-2 border-b border-[#4a2040]"
-              >
-                <span>Explore Collections</span>
-                <ArrowDown size={14} />
-              </a>
-              <Link
-                href="/products"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#4a2040] text-[#faf8f5] text-[12px] tracking-[0.12em] uppercase font-medium hover:bg-[#33142c] transition-colors"
-              >
-                <span>Product Catalog</span>
-                <ArrowUpRight size={14} />
-              </Link>
-            </motion.div>
+              <WhatsAppIcon />
+            </a>
           </div>
-        </motion.div>
+        </div>
       </section>
 
+      <NewArrivals />
+
       {/* Signature Collections Showcase */}
-      <section id="collections" className="py-24 sm:py-36 px-6 md:px-12 bg-[#faf8f5]">
+      <section id="collections" className="pt-12 pb-24 sm:py-28 px-6 md:px-12 bg-[#faf8f5]">
         <div className="max-w-[1400px] mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 sm:mb-20 gap-6">
             <RevealSection>
@@ -551,6 +485,7 @@ export default function Home() {
               >
                 <div className="aspect-[4/3] sm:aspect-[16/11] overflow-hidden relative bg-[#f0ebe5]">
                   <img
+                    loading="lazy"
                     src={IMAGES.tieback}
                     alt="Floral Curtain Tiebacks"
                     className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
@@ -560,7 +495,7 @@ export default function Home() {
                   </div>
                   <div className="absolute top-4 left-4 flex flex-col gap-2">
                     <span className="px-3 py-1.5 bg-[#4a2040] text-[#faf8f5] text-[10px] tracking-[0.12em] uppercase font-medium">New Arrival</span>
-                    <span className="px-3 py-1.5 bg-white/90 backdrop-blur-sm text-[#4a2040] text-[10px] tracking-[0.08em] font-medium">Starting ₹299</span>
+                    <span className="px-3 py-1.5 bg-white/90 backdrop-blur-sm text-[#4a2040] text-[10px] tracking-[0.08em] font-medium">Starting ₹200</span>
                   </div>
                 </div>
                 <div className="mt-5 flex items-start justify-between">
@@ -586,6 +521,7 @@ export default function Home() {
                 >
                   <div className="aspect-[4/3] overflow-hidden relative bg-[#f0ebe5]">
                     <img
+                      loading="lazy"
                       src={IMAGES.bouquets}
                       alt="Artisan Bouquets"
                       className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
@@ -595,7 +531,7 @@ export default function Home() {
                     </div>
                     <div className="absolute top-4 left-4 flex flex-col gap-2">
                       <span className="px-3 py-1.5 bg-[#4a2040] text-[#faf8f5] text-[10px] tracking-[0.12em] uppercase font-medium">Custom Order</span>
-                      <span className="px-3 py-1.5 bg-white/90 backdrop-blur-sm text-[#4a2040] text-[10px] tracking-[0.08em] font-medium">Starting ₹199</span>
+                      <span className="px-3 py-1.5 bg-white/90 backdrop-blur-sm text-[#4a2040] text-[10px] tracking-[0.08em] font-medium">Starting ₹500</span>
                     </div>
                   </div>
                   <div className="mt-5 flex items-start justify-between">
@@ -621,13 +557,14 @@ export default function Home() {
               >
                 <div className="aspect-[4/3] overflow-hidden relative bg-[#f0ebe5]">
                   <img
+                    loading="lazy"
                     src={IMAGES.bookmark}
                     alt="Handmade Bookmarks"
                     className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                   />
                   <div className="absolute top-4 left-4 flex flex-col gap-2">
                     <span className="px-3 py-1.5 bg-[#4a2040] text-[#faf8f5] text-[10px] tracking-[0.12em] uppercase font-medium">Made to Order</span>
-                    <span className="px-3 py-1.5 bg-white/90 backdrop-blur-sm text-[#4a2040] text-[10px] tracking-[0.08em] font-medium">Starting ₹249</span>
+                    <span className="px-3 py-1.5 bg-white/90 backdrop-blur-sm text-[#4a2040] text-[10px] tracking-[0.08em] font-medium">Starting ₹150</span>
                   </div>
                 </div>
                 <div className="mt-4 flex items-start justify-between">
@@ -651,13 +588,14 @@ export default function Home() {
               >
                 <div className="aspect-[4/3] overflow-hidden relative bg-[#f0ebe5]">
                   <img
+                    loading="lazy"
                     src={IMAGES.mobile}
                     alt="3D Floral Mobile Covers"
                     className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                   />
                   <div className="absolute top-4 left-4 flex flex-col gap-2">
                     <span className="px-3 py-1.5 bg-[#4a2040] text-[#faf8f5] text-[10px] tracking-[0.12em] uppercase font-medium">Custom Order</span>
-                    <span className="px-3 py-1.5 bg-white/90 backdrop-blur-sm text-[#4a2040] text-[10px] tracking-[0.08em] font-medium">Starting ₹599</span>
+                    <span className="px-3 py-1.5 bg-white/90 backdrop-blur-sm text-[#4a2040] text-[10px] tracking-[0.08em] font-medium">Starting ₹499</span>
                   </div>
                 </div>
                 <div className="mt-4 flex items-start justify-between">
@@ -681,13 +619,14 @@ export default function Home() {
               >
                 <div className="aspect-[4/3] overflow-hidden relative bg-[#f0ebe5]">
                   <img
+                    loading="lazy"
                     src={IMAGES.roseHairband}
                     alt="Floral Hairbands"
                     className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                   />
                   <div className="absolute top-4 left-4 flex flex-col gap-2">
                     <span className="px-3 py-1.5 bg-[#4a2040] text-[#faf8f5] text-[10px] tracking-[0.12em] uppercase font-medium">Made to Order</span>
-                    <span className="px-3 py-1.5 bg-white/90 backdrop-blur-sm text-[#4a2040] text-[10px] tracking-[0.08em] font-medium">Starting ₹249</span>
+                    <span className="px-3 py-1.5 bg-white/90 backdrop-blur-sm text-[#4a2040] text-[10px] tracking-[0.08em] font-medium">Starting ₹300</span>
                   </div>
                 </div>
                 <div className="mt-4 flex items-start justify-between">
@@ -727,7 +666,7 @@ export default function Home() {
       {/* Story & Craftsmanship Section */}
       <section id="story" className="py-24 sm:py-36 px-6 md:px-12 bg-[#faf8f5]">
         <div className="max-w-[1400px] mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-20 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-14 xl:gap-20 items-center">
             <RevealSection className="md:col-span-6">
               <p className="text-[11px] tracking-[0.25em] uppercase text-[#8b6f6f] font-semibold mb-4">Our Story</p>
               <h2
@@ -749,10 +688,10 @@ export default function Home() {
             <RevealSection className="md:col-span-6" delay={0.2}>
               <div className="relative">
                 <div className="aspect-[4/5] overflow-hidden bg-[#f0ebe5] border border-[#e8e0d8]">
-                  <img src={IMAGES.craftsmanship} alt="Craftsmanship process" className="w-full h-full object-cover" />
+                  <img loading="lazy" src={IMAGES.craftsmanship} alt="Craftsmanship process" className="w-full h-full object-cover" />
                 </div>
                 <div className="absolute -bottom-8 -left-8 w-40 h-40 md:w-52 md:h-52 overflow-hidden shadow-xl border-4 border-[#faf8f5] hidden sm:block">
-                  <img src={IMAGES.tieback} alt="Curtain tieback detail" className="w-full h-full object-cover" />
+                  <img loading="lazy" src={IMAGES.tieback} alt="Curtain tieback detail" className="w-full h-full object-cover" />
                 </div>
               </div>
             </RevealSection>
@@ -764,7 +703,7 @@ export default function Home() {
       <section id="contact" className="py-24 sm:py-36 px-6 md:px-12 bg-[#faf8f5] border-t border-[#e8e0d8]">
         <div className="max-w-[1400px] mx-auto">
           <RevealSection>
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-20 items-center">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-14 xl:gap-20 items-center">
               <div className="md:col-span-7">
                 <p className="text-[11px] tracking-[0.25em] uppercase text-[#8b6f6f] font-semibold mb-4">Custom Concierge</p>
                 <h2
@@ -803,6 +742,7 @@ export default function Home() {
               <div className="md:col-span-5 hidden md:block">
                 <div className="aspect-[4/5] overflow-hidden border border-[#e8e0d8]">
                   <img
+                    loading="lazy"
                     src={IMAGES.packaging}
                     alt="Custom gift packaging"
                     className="w-full h-full object-cover"
@@ -813,22 +753,6 @@ export default function Home() {
           </RevealSection>
         </div>
       </section>
-
-      {/* Floating WhatsApp Button */}
-      <motion.a
-        href={WHATSAPP_LINK}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Chat on WhatsApp: ${PHONE_NUMBER}`}
-        className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-50 w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#25d366] flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 p-3.5"
-        initial={{ scale: 0, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ delay: 0.5, duration: 0.5 }}
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.94 }}
-      >
-        <MessageCircle size={24} className="text-white" />
-      </motion.a>
 
       {/* Footer */}
       <footer className="py-16 px-6 md:px-12 border-t border-[#e8e0d8] bg-[#faf8f5]">
