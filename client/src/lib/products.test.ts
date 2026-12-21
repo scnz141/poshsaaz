@@ -33,21 +33,18 @@ describe("product catalog", () => {
     expect(newArrivals).toContain(item);
   });
 
-  it("keeps the dashboard ring separate from the lavender ornament", () => {
-    const pending = products.filter(p => !p.image);
-    expect(pending.map(p => p.id)).toEqual(["car-dashboard-ring"]);
-    expect(pending[0].images).toEqual([]);
-    expect(products.find(p => p.id === "lavender-pearl-ornament")?.image).toBe(
-      "/shop/lavender-pearl-ornament.webp"
-    );
+  it("gives each new arrival its own thumbnail and product photo", () => {
+    for (const product of newArrivals) {
+      expect(product.image).toBe(`/shop/${product.id}.webp`);
+      expect(product.images[0]).toContain(`/${product.id}-`);
+    }
   });
 
   it("serves the new photos through Cloudinary with local backups", () => {
-    for (const product of newArrivals.filter(p => p.image)) {
+    for (const product of newArrivals) {
       expect(product.images[0]).toMatch(
         /^https:\/\/res\.cloudinary\.com\/dtcy9bbux\/image\/upload\/v[0-9]+\/poshsaaz\/catalog\//
       );
-      expect(product.images[0]).toContain("/" + product.id + "-");
       expect(product.detailFallback).toBe(
         "/shop/" + product.id + "-detail.webp"
       );
