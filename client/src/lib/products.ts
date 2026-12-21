@@ -33,7 +33,7 @@ export const newArrivals: Product[] = [
     id: "lifestyle-clock",
     title: "Lifestyle Heart Wall Clock",
     category: "Wall Clocks",
-    price: "₹650",
+    price: "₹1,650",
     image: "/shop/lifestyle-clock.webp",
     images: ["https://res.cloudinary.com/dtcy9bbux/image/upload/v1797845211/poshsaaz/catalog/lifestyle-clock-80654af601.png"],
     detailFallback: "/shop/lifestyle-clock-detail.webp",
@@ -111,14 +111,14 @@ export const newArrivals: Product[] = [
   {
     id: "sunflower-mirror",
     featuredOnHome: true,
-    title: "Customised Sunflower Mirror",
+    title: "Customized Mirror",
     category: "Wall Décor",
     price: "₹360",
     image: "/shop/sunflower-mirror.webp",
     images: ["https://res.cloudinary.com/dtcy9bbux/image/upload/v1797845212/poshsaaz/catalog/sunflower-mirror-91c96f6efa.png"],
     detailFallback: "/shop/sunflower-mirror-detail.webp",
     description:
-      "Orange sunflowers and green leaves surround a round hanging mirror with a pearl drop.",
+      "A round glass mirror framed by orange chenille sunflowers and green leaves. A strand of six pearls ends in a matching flower.",
   },
   {
     id: "custom-wall-hanging-15-inch",
