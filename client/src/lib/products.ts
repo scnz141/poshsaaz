@@ -92,10 +92,11 @@ export const newArrivals: Product[] = [
     title: "Car Dashboard Ring",
     category: "Car Charms",
     price: "₹350",
-    image: "",
-    images: [],
+    image: "/shop/car-dashboard-ring.webp",
+    images: ["https://res.cloudinary.com/dtcy9bbux/image/upload/v1797847279/poshsaaz/catalog/car-dashboard-ring-491ebaaa95.png"],
+    detailFallback: "/shop/car-dashboard-ring-detail.webp",
     description:
-      "A ring ornament for the car dashboard, displayed near the mirror.",
+      "A pink chenille hoop for the rear-view mirror, with seven pearls along the top, two white flowers and a deep purple bloom.",
   },
   {
     id: "lavender-candle-stand",
